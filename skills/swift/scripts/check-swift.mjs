@@ -4,6 +4,7 @@
 // Repository Baseline Suite: FormerExpose/swift-ios-concurrency (edition 7820d0fd7e1b)
 import fs from 'node:fs';
 import path from 'node:path';
+import strictest from '@tsconfig/strictest';
 
 const SKILL_SLUG = "swift";
 const SKILL_TITLE = "Swift";

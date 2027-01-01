@@ -4,6 +4,7 @@
 // Repository Baseline Suite: FormerExpose/swift-ios-concurrency (edition 3f0a2aa022b6)
 import fs from 'node:fs';
 import path from 'node:path';
+import strictest from '@tsconfig/strictest';
 
 const SKILL_SLUG = "sqlite";
 const SKILL_TITLE = "SQLite";

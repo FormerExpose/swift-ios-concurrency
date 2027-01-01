@@ -4,6 +4,7 @@
 // Repository Baseline Suite: FormerExpose/swift-ios-concurrency (edition 83b04dbc9ef8)
 import fs from 'node:fs';
 import path from 'node:path';
+import strictest from '@tsconfig/strictest';
 
 const SKILL_SLUG = "image";
 const SKILL_TITLE = "Image";

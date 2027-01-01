@@ -4,6 +4,7 @@
 // Repository Baseline Suite: FormerExpose/swift-ios-concurrency (edition 4064df9e116f)
 import fs from 'node:fs';
 import path from 'node:path';
+import strictest from '@tsconfig/strictest';
 
 const SKILL_SLUG = "mobile";
 const SKILL_TITLE = "Mobile";
