@@ -16,10 +16,10 @@ Cross-platform mobile systems architecture covering offline-first transactional 
 When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-mobile.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
 
 ```console
-node .agents/skills/mobile/scripts/check-mobile.mjs --json || node "$HOME/.agents/skills/mobile/scripts/check-mobile.mjs" --json || node "%USERPROFILE%/.agents/skills/mobile/scripts/check-mobile.mjs" --json || node .claude/skills/mobile/scripts/check-mobile.mjs --json || node .cursor/skills/mobile/scripts/check-mobile.mjs --json
+node .agents/skills/mobile/scripts/check-mobile.mjs --json
 ```
 
-*(Resolves both project-local installs at `.agents/skills/mobile/scripts/check-mobile.mjs`, `.claude/skills/mobile/scripts/check-mobile.mjs`, `.cursor/skills/mobile/scripts/check-mobile.mjs` and global `-g` installs at `~/.agents/skills/mobile/`.)*
+*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/mobile/scripts/check-mobile.mjs --json` or `node .cursor/skills/mobile/scripts/check-mobile.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-mobile.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 

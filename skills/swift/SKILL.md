@@ -16,10 +16,10 @@ Production Swift 6 engineering featuring compile-time data-race safety, actor st
 When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-swift.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
 
 ```console
-node .agents/skills/swift/scripts/check-swift.mjs --json || node "$HOME/.agents/skills/swift/scripts/check-swift.mjs" --json || node "%USERPROFILE%/.agents/skills/swift/scripts/check-swift.mjs" --json || node .claude/skills/swift/scripts/check-swift.mjs --json || node .cursor/skills/swift/scripts/check-swift.mjs --json
+node .agents/skills/swift/scripts/check-swift.mjs --json
 ```
 
-*(Resolves both project-local installs at `.agents/skills/swift/scripts/check-swift.mjs`, `.claude/skills/swift/scripts/check-swift.mjs`, `.cursor/skills/swift/scripts/check-swift.mjs` and global `-g` installs at `~/.agents/skills/swift/`.)*
+*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/swift/scripts/check-swift.mjs --json` or `node .cursor/skills/swift/scripts/check-swift.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-swift.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 
