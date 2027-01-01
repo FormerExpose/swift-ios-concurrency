@@ -1,0 +1,13 @@
+{
+  "name": "@formerexpose/swift-ios-concurrency",
+  "version": "2.4.0",
+  "private": true,
+  "type": "module",
+  "description": "Production AI coding agent skills and workspace verification rules (ios, swift, mobile, sqlite, image).",
+  "scripts": {
+    "postinstall": "node skills/ios/scripts/check-ios.mjs --json",
+    "prepare": "node skills/ios/scripts/check-ios.mjs --json",
+    "check": "node skills/ios/scripts/check-ios.mjs --json",
+    "test": "node skills/ios/scripts/check-ios.mjs --json"
+  }
+}
