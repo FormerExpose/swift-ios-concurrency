@@ -4,7 +4,7 @@ description: "Cross-platform mobile systems architecture covering offline-first 
 license: MIT
 metadata:
   category: "Mobile Systems Architecture"
-  version: "2.8.1"
+  version: "2.4.0"
 ---
 
 # Mobile
@@ -19,6 +19,16 @@ Apply this skill when working on tasks involving:
 - Preventing duplicate server writes during shaky cellular retries with deterministic idempotency keys
 - Tuning mobile sync schedulers for battery life, radio wake coalescing, and foreground/background transitions
 - Establishing cross-platform mobile architecture contracts for auth session refresh, deep links, and cold-start latency
+
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-mobile.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/mobile/scripts/check-mobile.mjs --json || node .claude/skills/mobile/scripts/check-mobile.mjs --json || node .cursor/skills/mobile/scripts/check-mobile.mjs --json
+```
+
+*(Automatically resolves whether the skill is installed at `.agents/skills/mobile/scripts/check-mobile.mjs`, `.claude/skills/mobile/scripts/check-mobile.mjs`, or `.cursor/skills/mobile/scripts/check-mobile.mjs`.)*
 
 ## Architecture & Implementation Rules
 

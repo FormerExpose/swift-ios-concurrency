@@ -4,7 +4,7 @@ description: "Production Swift 6 engineering featuring compile-time data-race sa
 license: MIT
 metadata:
   category: "Apple Native Languages"
-  version: "2.8.1"
+  version: "2.4.0"
 ---
 
 # Swift
@@ -19,6 +19,16 @@ Apply this skill when working on tasks involving:
 - Designing isolated `actor` stores with reentrancy-safe async mutations and in-flight request deduplication
 - Coordinating bounded parallel network or disk work using `withThrowingTaskGroup` and cooperative cancellation
 - Bridging callback delegates into `AsyncStream` sequences with deterministic `onTermination` cleanup
+
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-swift.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/swift/scripts/check-swift.mjs --json || node .claude/skills/swift/scripts/check-swift.mjs --json || node .cursor/skills/swift/scripts/check-swift.mjs --json
+```
+
+*(Automatically resolves whether the skill is installed at `.agents/skills/swift/scripts/check-swift.mjs`, `.claude/skills/swift/scripts/check-swift.mjs`, or `.cursor/skills/swift/scripts/check-swift.mjs`.)*
 
 ## Architecture & Implementation Rules
 
