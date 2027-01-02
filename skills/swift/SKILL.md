@@ -109,27 +109,27 @@ public actor OrderSyncStore {
 
 ## Swift Workspace & Architecture Baseline Check (Baseline CLI)
 
-When implementing, refactoring, or auditing Swift modules, use the bundled read-only workspace inspector to inspect `Package.swift`, `Package.resolved`, target `*.swift` files, and Swift architectural gates (`sendableStructAndProtocol`, `actorInFlightTaskDeduplicationWithDefer`, `boundedThrowingTaskGroupAndCheckCancellation`, `noUncheckedSendableOrDispatchQueueSyncInSwift6Hygiene`) before modifying files:
+When implementing, refactoring, or auditing Swift modules, run the bundled zero-dependency, read-only workspace inspector (`node:fs`/`node:path` only, no `npm install` required) first to inspect `Package.swift`, `Package.resolved`, target `*.swift` files, and Swift architectural gates (`sendableStructAndProtocol`, `actorInFlightTaskDeduplicationWithDefer`, `boundedThrowingTaskGroupAndCheckCancellation`, `noUncheckedSendableOrDispatchQueueSyncInSwift6Hygiene`) in one pass instead of manual file-by-file probing:
 
 ```console
 node .agents/skills/swift/scripts/check-swift.mjs --json
 ```
 
-*(If loaded from `.cursor/skills/swift` or `.claude/skills/swift`, run the corresponding `scripts/check-swift.mjs` path from the workspace root.)*
+*(If this skill was loaded from `.cursor/skills/swift`, `.claude/skills/swift`, `.windsurf/skills/swift`, or `skills/swift`, replace `.agents/skills/swift` with that skill directory path when running from the workspace root.)*
 
 | Flag | Description |
 | :--- | :--- |
-| `--json` | Emit structured JSON workspace diagnostics (`swift6PackageManifestReady`, `targetFilesFound`, `sendableStructAndProtocol`, `actorInFlightTaskDeduplicationWithDefer`, `boundedThrowingTaskGroupAndCheckCancellation`, `noUncheckedSendableOrDispatchQueueSyncInSwift6Hygiene`, `strictPassed`, `recommendations`) |
+| `--json` | Emit structured JSON workspace diagnostics with exit code `0` (`swift6PackageManifestReady`, `targetFilesFound`, `sendableStructAndProtocol`, `actorInFlightTaskDeduplicationWithDefer`, `boundedThrowingTaskGroupAndCheckCancellation`, `noUncheckedSendableOrDispatchQueueSyncInSwift6Hygiene`, `strictPassed`, `recommendations`) |
 | `--strict` | Exit with code 1 if `swift6PackageManifestReady`, `targetFilesFound`, `sendableStructAndProtocol`, `actorInFlightTaskDeduplicationWithDefer`, `boundedThrowingTaskGroupAndCheckCancellation`, or `noUncheckedSendableOrDispatchQueueSyncInSwift6Hygiene` fail (supported alone or combined with `--json` / `--schema`) |
 | `--schema` | Print resolved Swift manifest inventory, matched files per gate, and anti-pattern diagnostics |
 | `--cwd <dir>` | Inspect a target workspace directory instead of the current working directory |
 
 ## Implementation Workflow
 
-1. Check `Package.swift` Swift language mode, actor isolation boundaries, and existing `@MainActor` annotations before altering async code. Run `node .agents/skills/swift/scripts/check-swift.mjs --json` from the workspace root to inspect active workspace baseline settings in one read-only pass.
+1. **Baseline Workspace Scan**: Run `node .agents/skills/swift/scripts/check-swift.mjs --json` from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass. Check `Package.swift` Swift language mode, actor isolation boundaries, and existing `@MainActor` annotations before altering async code.
 2. Implement composable changes following `references/architecture-rules.md`.
 3. Add or update deterministic tests covering nominal paths, boundary conditions, and failure states.
-4. Verify workspace baseline invariants with `node .agents/skills/swift/scripts/check-swift.mjs --strict` and walk through `references/verification-checklist.md` before finalizing.
+4. **Post-Edit Verification**: Run `node .agents/skills/swift/scripts/check-swift.mjs --strict` to verify workspace baseline invariants and walk through `references/verification-checklist.md` before finalizing.
 
 ## Additional References
 
