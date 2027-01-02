@@ -4,10 +4,12 @@
   "private": true,
   "type": "module",
   "license": "MIT",
-  "description": "Production AI coding agent skills and workspace verification rules (ios, swift, mobile, sqlite, image).",
+  "description": "Production AI coding agent skills and workspace verification rules (image, ios, mobile, sqlite, swift).",
   "scripts": {
-    "check": "node skills/ios/scripts/check-ios.mjs --json",
-    "check:strict": "node skills/ios/scripts/check-ios.mjs --strict",
-    "test": "node skills/ios/scripts/check-ios.mjs --json"
+    "postinstall": "node skills/image/scripts/check-image.mjs --json",
+    "prepare": "node skills/image/scripts/check-image.mjs --json",
+    "check": "node skills/image/scripts/check-image.mjs --json",
+    "check:strict": "node skills/image/scripts/check-image.mjs --strict",
+    "test": "node skills/image/scripts/check-image.mjs --json"
   }
 }
