@@ -7,30 +7,30 @@
 
 Production-ready AI coding agent skills for **Swift Ios Concurrency** (`ios`, `swift`, `mobile`, `sqlite`, `image`), featuring deterministic workspace baseline diagnostics, architecture boundary rules, and pre-release verification checklists.
 
-## Quick Install
+## Quick Install & Baseline Verification
 
-Install any individual skill with the [`skills`](https://www.npmjs.com/package/skills) CLI:
+Install and verify workspace baseline in one command with the [`skills`](https://www.npmjs.com/package/skills) CLI:
 
 ```bash
-npx skills add FormerExpose/swift-ios-concurrency@ios
+npx -y skills add FormerExpose/swift-ios-concurrency@ios -y && node .agents/skills/ios/scripts/check-ios.mjs --json
 ```
 
-Or install the complete repository pack:
+Or install the complete repository pack and run diagnostics:
 
 ```bash
-npx skills add FormerExpose/swift-ios-concurrency
-npx skills add FormerExpose/swift-ios-concurrency --skill ios --skill swift
+npx -y skills add FormerExpose/swift-ios-concurrency -y && node .agents/skills/ios/scripts/check-ios.mjs --json
+npx -y skills add FormerExpose/swift-ios-concurrency --skill ios --skill swift -y && node .agents/skills/ios/scripts/check-ios.mjs --json
 ```
 
 ## Included Skills (5)
 
 | # | Skill | Domain | Diagnostic Script | Install Command | Summary |
 | ---: | :--- | :--- | :--- | :--- | :--- |
-| 1 | **[`ios`](./skills/ios/SKILL.md)** | Apple iOS Native | [`check-ios.mjs`](./skills/ios/scripts/check-ios.mjs) | `npx skills add FormerExpose/swift-ios-concurrency@ios` | Production iOS native engineering patterns for Swift 6 strict concurrency, actor isolation, @Observable SwiftUI sta... |
-| 2 | **[`swift`](./skills/swift/SKILL.md)** | Apple Native Languages | [`check-swift.mjs`](./skills/swift/scripts/check-swift.mjs) | `npx skills add FormerExpose/swift-ios-concurrency@swift` | Production Swift 6 engineering featuring compile-time data-race safety, actor state isolation, structured `TaskGrou... |
-| 3 | **[`mobile`](./skills/mobile/SKILL.md)** | Mobile Systems Architecture | [`check-mobile.mjs`](./skills/mobile/scripts/check-mobile.mjs) | `npx skills add FormerExpose/swift-ios-concurrency@mobile` | Cross-platform mobile systems architecture covering offline-first transactional outboxes, deterministic idempotency... |
-| 4 | **[`sqlite`](./skills/sqlite/SKILL.md)** | ORMs And Relational Databases | [`check-sqlite.mjs`](./skills/sqlite/scripts/check-sqlite.mjs) | `npx skills add FormerExpose/swift-ios-concurrency@sqlite` | Production SQLite 3 embedded database engineering covering WAL concurrency pragmas, `STRICT` typed tables, `BEGIN I... |
-| 5 | **[`image`](./skills/image/SKILL.md)** | AI Image Generation | [`check-image.mjs`](./skills/image/scripts/check-image.mjs) | `npx skills add FormerExpose/swift-ios-concurrency@image` | Production image processing and media pipeline patterns covering magic-byte validation, decompression-bomb pixel ca... |
+| 1 | **[`ios`](./skills/ios/SKILL.md)** | Apple iOS Native | [`check-ios.mjs`](./skills/ios/scripts/check-ios.mjs) | `npx -y skills add FormerExpose/swift-ios-concurrency@ios -y && node .agents/skills/ios/scripts/check-ios.mjs --json` | Production iOS native engineering patterns for Swift 6 strict concurrency, actor isolation, @Observable SwiftUI sta... |
+| 2 | **[`swift`](./skills/swift/SKILL.md)** | Apple Native Languages | [`check-swift.mjs`](./skills/swift/scripts/check-swift.mjs) | `npx -y skills add FormerExpose/swift-ios-concurrency@swift -y && node .agents/skills/swift/scripts/check-swift.mjs --json` | Production Swift 6 engineering featuring compile-time data-race safety, actor state isolation, structured `TaskGrou... |
+| 3 | **[`mobile`](./skills/mobile/SKILL.md)** | Mobile Systems Architecture | [`check-mobile.mjs`](./skills/mobile/scripts/check-mobile.mjs) | `npx -y skills add FormerExpose/swift-ios-concurrency@mobile -y && node .agents/skills/mobile/scripts/check-mobile.mjs --json` | Cross-platform mobile systems architecture covering offline-first transactional outboxes, deterministic idempotency... |
+| 4 | **[`sqlite`](./skills/sqlite/SKILL.md)** | ORMs And Relational Databases | [`check-sqlite.mjs`](./skills/sqlite/scripts/check-sqlite.mjs) | `npx -y skills add FormerExpose/swift-ios-concurrency@sqlite -y && node .agents/skills/sqlite/scripts/check-sqlite.mjs --json` | Production SQLite 3 embedded database engineering covering WAL concurrency pragmas, `STRICT` typed tables, `BEGIN I... |
+| 5 | **[`image`](./skills/image/SKILL.md)** | AI Image Generation | [`check-image.mjs`](./skills/image/scripts/check-image.mjs) | `npx -y skills add FormerExpose/swift-ios-concurrency@image -y && node .agents/skills/image/scripts/check-image.mjs --json` | Production image processing and media pipeline patterns covering magic-byte validation, decompression-bomb pixel ca... |
 
 ## Workspace Diagnostics
 

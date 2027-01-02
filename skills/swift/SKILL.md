@@ -1,6 +1,6 @@
 ---
 name: swift
-description: "Production Swift 6 engineering featuring compile-time data-race safety, actor state isolation, structured `TaskGroup` cancellation, and value-type `Sendable` domain models."
+description: "Production Swift 6 engineering featuring compile-time data-race safety, actor state isolation, structured `TaskGroup` cancellation, and value-type `Sendable` domain models (run `node .agents/skills/swift/scripts/check-swift.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "Apple Native Languages"

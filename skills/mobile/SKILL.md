@@ -1,6 +1,6 @@
 ---
 name: mobile
-description: "Cross-platform mobile systems architecture covering offline-first transactional outboxes, deterministic idempotency keys, radio-aware retry backoff, and cold-start budget enforcement."
+description: "Cross-platform mobile systems architecture covering offline-first transactional outboxes, deterministic idempotency keys, radio-aware retry backoff, and cold-start budget enforcement (run `node .agents/skills/mobile/scripts/check-mobile.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "Mobile Systems Architecture"
