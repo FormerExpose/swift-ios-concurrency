@@ -1,6 +1,6 @@
 ---
 name: swift
-description: "Production Swift 6 engineering featuring compile-time data-race safety, actor state isolation, structured `TaskGroup` cancellation, and value-type `Sendable` domain models."
+description: "Production Swift 6 engineering featuring compile-time data-race safety, actor state isolation, structured `TaskGroup` cancellation, and value-type `Sendable` domain models. Includes bundled read-only workspace baseline inspector (`node .agents/skills/swift/scripts/check-swift.mjs --json`)."
 license: MIT
 metadata:
   category: "Apple Native Languages"
@@ -11,7 +11,7 @@ metadata:
 
 Production Swift 6 engineering featuring compile-time data-race safety, actor state isolation, structured `TaskGroup` cancellation, and value-type `Sendable` domain models.
 
-## Quick Start
+## Quick Start & Implementation Workflow
 
 Install this skill and inspect the current workspace baseline:
 
@@ -19,11 +19,9 @@ Install this skill and inspect the current workspace baseline:
 npx -y skills add FormerExpose/swift-ios-concurrency@swift -y && node .agents/skills/swift/scripts/check-swift.mjs --json
 ```
 
-To inspect an existing workspace where the skill is already installed (under `.agents/skills/swift/scripts/check-swift.mjs`, `.cursor/skills/swift/scripts/check-swift.mjs`, or `.claude/skills/swift/scripts/check-swift.mjs`), run the read-only baseline check from the project root:
-
-```console
-node .agents/skills/swift/scripts/check-swift.mjs --json
-```
+1. **Baseline Workspace Scan**: Run `node .agents/skills/swift/scripts/check-swift.mjs --json` (or `node .cursor/skills/swift/scripts/check-swift.mjs --json` / `node .claude/skills/swift/scripts/check-swift.mjs --json`) from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass (`node:fs`/`node:path` only, exit code `0`) before modifying files.
+2. **Apply Architecture Rules**: Implement composable changes aligned with the JSON baseline report and the reference patterns below.
+3. **Post-Edit Verification**: Run `node .agents/skills/swift/scripts/check-swift.mjs --strict` to verify all baseline gates pass before finalizing.
 
 ## When to Use
 
