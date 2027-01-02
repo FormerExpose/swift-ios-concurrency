@@ -4,7 +4,7 @@ description: "Production Swift 6 engineering featuring compile-time data-race sa
 license: MIT
 metadata:
   category: "Apple Native Languages"
-  version: "2.4.0"
+  version: "2.4.1"
 ---
 
 # Swift

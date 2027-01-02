@@ -4,7 +4,7 @@ description: "Cross-platform mobile systems architecture covering offline-first 
 license: MIT
 metadata:
   category: "Mobile Systems Architecture"
-  version: "2.4.0"
+  version: "2.4.1"
 ---
 
 # Mobile
